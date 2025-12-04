@@ -11,27 +11,19 @@
 #
 name: "Emulation and test"
 
-on:
-  push:
-    branches: [ "main", "development", "eddsa" ]
-  pull_request:
-    # The branches below must be a subset of the branches above
-    branches: [ "main", "development", "eddsa" ]
-  schedule:
-    - cron: '23 5 * * 4'
-  workflow_dispatch:
+on: push
 
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
-    - name: Checkout repository and submodules
-      uses: actions/checkout@v3
-      with:
-        submodules: recursive
-    - name: Build in container
-      run: ./tests/build-in-docker.sh
-    - name: Start emulation and test
-      run: ./tests/run-test-in-docker.sh
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+      - name: Build in container
+        run: ./tests/build-in-docker.sh
+      - name: Start emulation and test
+        run: ./tests/run-test-in-docker.sh

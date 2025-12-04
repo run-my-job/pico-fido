@@ -3,7 +3,7 @@ name: "Nightly deploy"
 on:
   schedule:
     - cron: '0 2 * * *'
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   nightly:
@@ -12,20 +12,20 @@ jobs:
       fail-fast: false
       matrix:
         refs: [main, development]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ matrix.refs }}
           submodules: 'recursive'
-      - name : Build
+      - name: Build
         env:
           PICO_SDK_PATH: ../pico-sdk
         run: |
-           ./workflows/autobuild.sh pico
-           ./build_pico_fido.sh --no-eddsa
-           ./workflows/autobuild.sh esp32
+          ./workflows/autobuild.sh pico
+          ./build_pico_fido.sh --no-eddsa
+          ./workflows/autobuild.sh esp32
       - name: Update nightly release
         uses: pyTooling/Actions/releaser@main
         with:
